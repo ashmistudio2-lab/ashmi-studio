@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0d0f" />
+  <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Ashmi Studio — Outdoor & Event Photography Booking</title>
+  <title>Ashmi Studio — Outdoor &amp; Event Photography Booking</title>
 
   <!-- Inline PWA Web App Manifest for Android "Add to Home Screen" -->
   <link rel="manifest" id="pwa-manifest" />
@@ -27,13 +27,13 @@
             serif: ['Cormorant Garamond', 'serif'],
           },
           colors: {
-            obsidian: '#0b0b0d',
-            charcoal: '#141418',
-            card: '#1b1b21',
+            obsidian: '#0f172a',
+            charcoal: '#1e293b',
+            card: '#182234',
             gold: {
-              400: '#f5c767',
-              500: '#e0a93b',
-              600: '#c28b22',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
             },
           },
         },
@@ -47,14 +47,13 @@
       box-sizing: border-box;
     }
     body {
-      background-color: #060608;
-      color: #f4f4f6;
+      background-color: #080d1a;
+      color: #f8fafc;
       font-family: 'Plus Jakarta Sans', sans-serif;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
     }
-    /* Hide scrollbars cleanly while keeping scrollability */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -63,15 +62,10 @@
       scrollbar-width: none;
     }
     .gold-gradient {
-      background: linear-gradient(135deg, #f5c767 0%, #d49626 100%);
-    }
-    .gold-text-gradient {
-      background: linear-gradient(135deg, #fce19c 0%, #e0a93b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
     }
     .glass-nav {
-      background: rgba(20, 20, 24, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
@@ -80,20 +74,19 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-up {
-      animation: fadeUp 0.28s ease-out forwards;
+      animation: fadeUp 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen flex justify-center bg-[#060608]">
+<body class="min-h-screen flex justify-center bg-[#080d1a]">
 
-  <!-- Mobile-First App Shell (Centered mobile frame on desktop, 100% width on Android/iOS) -->
-  <div id="app-shell" class="w-full max-w-md min-h-screen bg-obsidian relative flex flex-col shadow-2xl border-x border-white/5 pb-24">
+  <!-- Mobile-First App Shell -->
+  <div id="app-shell" class="w-full max-w-md min-h-screen bg-obsidian relative flex flex-col shadow-2xl border-x border-white/10 pb-24">
 
     <!-- Top Sticky App Bar -->
     <header class="sticky top-0 z-30 glass-nav border-b border-white/10 px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5" onclick="switchTab('home')" style="cursor:pointer;">
-        <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-obsidian font-bold shadow-lg shadow-gold-500/20">
-          <!-- Camera Aperture SVG Icon -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-obsidian font-bold shadow-lg shadow-amber-500/20">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
@@ -106,7 +99,9 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <!-- Install App Button (Triggers Android PWA Install / Guide) -->
+        <span id="cloud-sync-badge" class="hidden px-2 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300">
+          ● Cloud Synced
+        </span>
         <button id="install-app-btn" onclick="openInstallModal()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-medium text-gold-400 flex items-center gap-1.5 transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -118,7 +113,7 @@
 
     <!-- Toast Notification Banner -->
     <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none transition-all duration-300 opacity-0 -translate-y-2">
-      <div id="toast-box" class="bg-card border border-gold-500/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm">
+      <div class="bg-slate-900 border border-amber-400/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm">
         <span id="toast-icon" class="text-gold-400 text-lg">✦</span>
         <span id="toast-msg" class="font-medium leading-snug">Notification</span>
       </div>
@@ -135,23 +130,23 @@
         <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-xl">
           <img
             src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80"
-            onerror="this.src='https://placehold.co/800x500/1b1b21/e0a93b?text=Ashmi+Studio+Outdoor+Photography'"
+            onerror="this.src='https://placehold.co/800x500/182234/f59e0b?text=Ashmi+Studio+Outdoor+Photography'"
             alt="Outdoor Wedding Shoot"
             class="w-full h-64 object-cover brightness-75"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/50 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
           <div class="absolute bottom-0 inset-x-0 p-5">
-            <span class="inline-block px-2.5 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-[11px] font-semibold tracking-wider uppercase mb-2">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-gold-400 text-[11px] font-semibold tracking-wider uppercase mb-2">
               Now Booking 2026–27 Dates
             </span>
             <h2 class="font-serif text-3xl font-bold text-white leading-tight">
               Capturing Timeless Outdoor Stories
             </h2>
-            <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">
-              Pre-weddings, candid weddings, newborn portraits &amp; milestone celebrations crafted with cinematic perfection.
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              Weddings, pre-weddings, newborn portraits, maternity &amp; milestone birthdays crafted with cinematic artistry.
             </p>
             <div class="mt-4 flex items-center gap-2.5">
-              <button onclick="switchTab('book')" class="flex-1 gold-gradient text-obsidian font-bold text-sm py-3 px-4 rounded-xl shadow-lg shadow-gold-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
+              <button onclick="switchTab('book')" class="flex-1 gold-gradient text-obsidian font-bold text-sm py-3 px-4 rounded-xl shadow-lg shadow-amber-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
                 <span>Book Outdoor Shoot</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -166,17 +161,17 @@
 
         <!-- Studio Highlights Strip -->
         <div class="grid grid-cols-3 gap-2.5 text-center">
-          <div class="bg-card border border-white/5 rounded-2xl p-3">
+          <div class="bg-card border border-white/10 rounded-2xl p-3">
             <p class="font-serif text-xl font-bold text-gold-400">4K + Drone</p>
-            <p class="text-[11px] text-zinc-400 mt-0.5">Aerial Coverage</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Aerial Coverage</p>
           </div>
-          <div class="bg-card border border-white/5 rounded-2xl p-3">
+          <div class="bg-card border border-white/10 rounded-2xl p-3">
             <p class="font-serif text-xl font-bold text-gold-400">7-Day</p>
-            <p class="text-[11px] text-zinc-400 mt-0.5">Preview Delivery</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Preview Delivery</p>
           </div>
-          <div class="bg-card border border-white/5 rounded-2xl p-3">
+          <div class="bg-card border border-white/10 rounded-2xl p-3">
             <p class="font-serif text-xl font-bold text-gold-400">Pro Prints</p>
-            <p class="text-[11px] text-zinc-400 mt-0.5">Canvera Albums</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Canvera Albums</p>
           </div>
         </div>
 
@@ -185,19 +180,12 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <h3 class="font-serif text-2xl font-bold text-white">Outdoor Portfolio</h3>
-              <p class="text-xs text-zinc-400">Tap any photograph to preview full screen</p>
+              <p class="text-xs text-slate-400">Tap any photograph to preview full screen</p>
             </div>
           </div>
 
-          <!-- Category Filter Pills -->
-          <div id="portfolio-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
-            <!-- Populated dynamically via JS -->
-          </div>
-
-          <!-- Masonry-style 2-column Portfolio Grid -->
-          <div id="portfolio-grid" class="grid grid-cols-2 gap-3">
-            <!-- Populated dynamically via JS -->
-          </div>
+          <div id="portfolio-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"></div>
+          <div id="portfolio-grid" class="grid grid-cols-2 gap-3"></div>
         </div>
       </section>
 
@@ -205,387 +193,427 @@
       <!-- TAB 2: OUTDOOR PACKAGES                                   -->
       <!-- ========================================================= -->
       <section id="tab-packages" class="hidden space-y-4 animate-fade-up">
-        <div>
-          <h2 class="font-serif text-3xl font-bold text-white">Shoot Packages</h2>
-          <p class="text-xs text-zinc-400 mt-1">Transparent pricing with instant slot reservation via UPI advance.</p>
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-serif text-3xl font-bold text-white">Shoot Packages</h2>
+            <p class="text-xs text-slate-400 mt-1">Select any package below to lock your shoot date.</p>
+          </div>
+          <button onclick="syncFromCloud(true)" id="refresh-prices-btn" class="hidden px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-semibold text-gold-400">
+            ↻ Refresh
+          </button>
         </div>
 
-        <div id="packages-list" class="space-y-4">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div id="packages-list" class="space-y-4"></div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 3: INTERACTIVE BOOKING & UPI PAYMENT FLOW             -->
+      <!-- TAB 3: BOOK NOW & UPI ADVANCE PAYMENT                     -->
       <!-- ========================================================= -->
       <section id="tab-book" class="hidden space-y-5 animate-fade-up">
-        <!-- Step Progress Header -->
-        <div class="flex items-center justify-between bg-card border border-white/10 rounded-2xl p-3.5">
-          <div class="flex items-center gap-2.5">
-            <div id="step-badge-1" class="w-7 h-7 rounded-full gold-gradient text-obsidian font-bold text-xs flex items-center justify-center">1</div>
-            <span id="step-label-1" class="text-xs font-semibold text-white">Shoot Details</span>
-          </div>
-          <div class="h-[1px] flex-1 bg-white/15 mx-3"></div>
-          <div class="flex items-center gap-2.5">
-            <div id="step-badge-2" class="w-7 h-7 rounded-full bg-white/10 text-zinc-400 font-bold text-xs flex items-center justify-center">2</div>
-            <span id="step-label-2" class="text-xs font-medium text-zinc-400">UPI Advance</span>
-          </div>
+        <div>
+          <h2 class="font-serif text-3xl font-bold text-white">Book Outdoor Shoot</h2>
+          <p class="text-xs text-slate-400 mt-1">Fill in your event details and pay the booking advance via UPI.</p>
         </div>
 
-        <!-- BOOKING STEP 1: SHOOT DETAILS FORM -->
-        <form id="booking-step-1" onsubmit="goToPaymentStep(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Select Outdoor Package *</label>
-            <select id="book-package" required onchange="updateBookingSummaryPreview()" class="w-full bg-card border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
-              <!-- Populated dynamically -->
-            </select>
+        <!-- BOOKING FORM -->
+        <form id="booking-form" onsubmit="submitFinalBooking(event)" class="space-y-4">
+          <div class="bg-card border border-white/10 rounded-3xl p-4 space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Select Outdoor Package *</label>
+              <select id="book-package" required onchange="updateBookingSummary()" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-gold-400"></select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Event Date *</label>
+                <input type="date" id="book-date" required onchange="checkDateAvailability()" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-gold-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Time Slot *</label>
+                <select id="book-slot" required class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                  <option value="Morning Golden Hour">Morning Golden Hour</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening Golden Hour">Evening Golden Hour</option>
+                  <option value="Full Day">Full Day</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Date Availability Notice -->
+            <div id="date-availability-alert" class="hidden rounded-xl p-3 text-xs flex items-start gap-2"></div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-semibold text-slate-300">Outdoor Shoot Location *</label>
+                <button type="button" onclick="attachCurrentLocation()" class="text-[11px] font-semibold text-gold-400 hover:underline">
+                  📍 Use GPS Link
+                </button>
+              </div>
+              <input type="text" id="book-location" required placeholder="e.g., Fort Kochi Beach / Resort / Maps Link" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Client Name *</label>
+              <input type="text" id="book-name" required placeholder="Enter your full name" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">WhatsApp / Phone Number *</label>
+              <input type="tel" id="book-phone" required placeholder="e.g., 9876543210" pattern="[0-9+\s-]{8,15}" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Special Notes (Optional)</label>
+              <textarea id="book-notes" rows="2" placeholder="Outfit changes, drone requests, theme details..." class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"></textarea>
+            </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Shoot Date *</label>
-              <input type="date" id="book-date" required onchange="checkDateAvailability()" class="w-full bg-card border border-white/15 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-gold-400" />
+          <!-- LIVE ADVANCE PAYMENT SUMMARY CARD & DYNAMIC UPI QR -->
+          <div class="bg-card border border-amber-400/35 rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-slate-400">Total Package Price</p>
+                <p id="summary-total-price" class="text-base font-bold text-white">₹15,000</p>
+              </div>
+              <div class="text-center">
+                <p class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Advance Payable Now</p>
+                <p id="summary-advance-price" class="text-xl font-bold text-gold-400">₹3,000</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400">Balance on Shoot Day</p>
+                <p id="summary-balance-price" class="text-base font-bold text-slate-200">₹12,000</p>
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Time Slot *</label>
-              <select id="book-slot" required class="w-full bg-card border border-white/15 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
-                <option value="Morning Golden Hour (6:00 AM - 10:00 AM)">Morning Golden Hour</option>
-                <option value="Afternoon Session (12:00 PM - 4:00 PM)">Afternoon Session</option>
-                <option value="Evening Sunset (4:00 PM - 7:30 PM)">Evening Sunset</option>
-                <option value="Full Day Event Coverage">Full Day Coverage</option>
-              </select>
-            </div>
-          </div>
 
-          <!-- Dynamic Date Availability Alert -->
-          <div id="date-availability-alert" class="hidden rounded-xl p-3 text-xs flex items-start gap-2"></div>
+            <!-- Dynamic UPI QR Code -->
+            <div class="text-center space-y-2.5">
+              <p class="text-xs font-semibold text-slate-200">Scan QR with GPay / PhonePe / Paytm to Pay Advance</p>
+              <div class="bg-white p-3 rounded-2xl inline-block mx-auto shadow-md">
+                <img id="upi-qr-img" src="" alt="UPI QR Code" class="w-40 h-40 object-contain" />
+              </div>
 
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-semibold text-zinc-300">Outdoor Shoot Location / Venue *</label>
-              <button type="button" onclick="attachCurrentLocation()" class="text-[11px] font-semibold text-gold-400 hover:underline flex items-center gap-1">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                </svg>
-                Use GPS / Maps Link
-              </button>
+              <!-- Copyable UPI ID -->
+              <div class="bg-obsidian border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-left">
+                <div>
+                  <p class="text-[10px] uppercase tracking-wider text-slate-400">Studio UPI ID</p>
+                  <p id="display-upi-id" class="text-sm font-mono font-semibold text-white">ashmistudio@upi</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="copyUpiId()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-gold-400 transition">
+                    Copy ID
+                  </button>
+                  <a id="upi-deep-link" href="#" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">
+                    Pay App
+                  </a>
+                </div>
+              </div>
             </div>
-            <input type="text" id="book-location" required placeholder="e.g., Fort Kochi Beach / Resort Name / Maps Link" class="w-full bg-card border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400" />
-          </div>
 
-          <div class="grid grid-cols-1 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Your Full Name *</label>
-              <input type="text" id="book-name" required placeholder="Enter client name" class="w-full bg-card border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400" />
+            <!-- UTR Input -->
+            <div class="space-y-2 pt-1">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-semibold text-slate-200">UPI Transaction / UTR ID *</label>
+                <label class="flex items-center gap-1.5 text-xs text-gold-400 cursor-pointer">
+                  <input type="checkbox" id="pay-at-studio-toggle" onchange="toggleUtrInput()" class="rounded accent-amber-500" />
+                  <span>Pay Cash at Studio</span>
+                </label>
+              </div>
+              <input type="text" id="book-utr" required placeholder="Enter 12-digit UPI Ref / UTR Number" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400" />
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-zinc-300 mb-1.5">WhatsApp Phone Number *</label>
-              <input type="tel" id="book-phone" required placeholder="e.g., 9876543210" pattern="[0-9+\s-]{8,15}" class="w-full bg-card border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400" />
-            </div>
-          </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Special Requests / Outfit / Theme Notes</label>
-            <textarea id="book-notes" rows="2" placeholder="Optional: Mention drone preference, costume changes, or guest count..." class="w-full bg-card border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400"></textarea>
-          </div>
-
-          <!-- Package Cost Summary Card -->
-          <div class="bg-card border border-gold-500/25 rounded-2xl p-4 flex items-center justify-between">
-            <div>
-              <p class="text-xs text-zinc-400">Total Package: <span id="summary-total-price" class="text-white font-semibold">₹18,000</span></p>
-              <p class="text-sm font-bold text-gold-400 mt-0.5">Booking Advance: <span id="summary-advance-price">₹3,000</span></p>
-            </div>
-            <button type="submit" class="gold-gradient text-obsidian font-bold text-sm px-5 py-3 rounded-xl shadow-lg shadow-gold-500/20 active:scale-[0.98] transition">
-              Proceed to Pay →
+            <button type="submit" id="submit-booking-btn" class="w-full gold-gradient text-obsidian font-bold text-sm py-3.5 rounded-xl shadow-lg shadow-amber-500/25 active:scale-[0.98] transition">
+              Confirm &amp; Submit Shoot Booking ✓
             </button>
           </div>
         </form>
 
-        <!-- BOOKING STEP 2: UPI ADVANCE PAYMENT & CONFIRMATION -->
-        <div id="booking-step-2" class="hidden space-y-4">
-          <div class="bg-card border border-white/10 rounded-3xl p-5 text-center space-y-4">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-semibold">
-              <span>Step 2 of 2 • Instant Slot Lock</span>
-            </div>
-
-            <div>
-              <p class="text-xs text-zinc-400">Payable Booking Advance</p>
-              <h3 id="pay-advance-display" class="font-serif text-4xl font-bold text-white mt-0.5">₹3,000</h3>
-              <p id="pay-package-title" class="text-xs text-gold-400 mt-1">Outdoor Pre-Wedding Story</p>
-            </div>
-
-            <!-- Dynamic UPI QR Code Container -->
-            <div class="bg-white p-3.5 rounded-2xl inline-block mx-auto shadow-lg">
-              <img id="upi-qr-img" src="" alt="Scan UPI QR to Pay" class="w-44 h-44 object-contain" />
-            </div>
-
-            <p class="text-[11px] text-zinc-400">Scan with GPay, PhonePe, Paytm or any UPI App</p>
-
-            <!-- Studio UPI ID Copy Box -->
-            <div class="bg-obsidian border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
-              <div class="text-left">
-                <p class="text-[10px] text-zinc-400 uppercase tracking-wider">Studio UPI ID</p>
-                <p id="display-upi-id" class="text-sm font-mono font-semibold text-white">ashmistudio@upi</p>
-              </div>
-              <button type="button" onclick="copyUpiId()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-gold-400 transition">
-                Copy ID
-              </button>
-            </div>
-
-            <!-- Direct Mobile UPI Intent Deep Link -->
-            <a id="upi-deep-link" href="#" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition">
-              <span>Open UPI App to Pay Now</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-              </svg>
-            </a>
-          </div>
-
-          <!-- UTR / Payment Verification Form -->
-          <form onsubmit="submitFinalBooking(event)" class="bg-card border border-white/10 rounded-2xl p-4 space-y-3.5">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-semibold text-zinc-200">Payment Verification *</label>
-              <label class="flex items-center gap-1.5 text-xs text-gold-400 cursor-pointer">
-                <input type="checkbox" id="pay-at-studio-toggle" onchange="toggleUtrInput()" class="rounded accent-amber-500" />
-                <span>Pay Cash at Studio</span>
-              </label>
-            </div>
-
-            <div id="utr-input-wrapper">
-              <input type="text" id="book-utr" required placeholder="Enter 12-digit UPI Ref / UTR Number" class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400" />
-              <p class="text-[11px] text-zinc-400 mt-1">Found in your UPI payment receipt after completing payment.</p>
-            </div>
-
-            <div class="flex gap-2.5 pt-1">
-              <button type="button" onclick="backToStep1()" class="px-4 py-3 rounded-xl bg-white/10 text-zinc-300 text-sm font-semibold">
-                ← Back
-              </button>
-              <button type="submit" class="flex-1 gold-gradient text-obsidian font-bold text-sm py-3 rounded-xl shadow-lg shadow-gold-500/20 active:scale-[0.98] transition">
-                Confirm Shoot Booking ✓
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- BOOKING SUCCESS RECEIPT CARD -->
-        <div id="booking-success-card" class="hidden bg-card border border-gold-500/40 rounded-3xl p-6 text-center space-y-4 animate-fade-up">
+        <!-- BOOKING CONFIRMATION RECEIPT -->
+        <div id="booking-success-card" class="hidden bg-card border border-amber-400/40 rounded-3xl p-6 text-center space-y-4 animate-fade-up">
           <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
             </svg>
           </div>
           <div>
-            <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Booking Request Received</p>
+            <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Booking Submitted</p>
             <h3 id="receipt-booking-id" class="font-serif text-3xl font-bold text-white mt-1">ASH-2026-1042</h3>
-            <p class="text-xs text-zinc-400 mt-1">Our studio team will verify your advance &amp; confirm your date shortly.</p>
+            <p class="text-xs text-slate-400 mt-1">We have saved your request. Tap below to notify us on WhatsApp for instant confirmation.</p>
           </div>
 
-          <div id="receipt-details" class="bg-obsidian rounded-2xl p-4 text-left text-xs space-y-2 border border-white/10">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="receipt-details" class="bg-obsidian rounded-2xl p-4 text-left text-xs space-y-2 border border-white/10"></div>
 
-          <div class="space-y-2.5 pt-2">
-            <a id="receipt-whatsapp-btn" href="#" target="_blank" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+          <div class="space-y-2.5 pt-1">
+            <a id="receipt-whatsapp-btn" href="#" target="_blank" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition">
               <span>Send Details on WhatsApp</span>
             </a>
-            <button onclick="resetBookingFlow(); switchTab('my-bookings');" class="w-full py-3 rounded-xl bg-white/10 text-white text-sm font-semibold">
-              View in My Bookings
+            <button type="button" onclick="resetBookingForm()" class="w-full py-3 rounded-xl bg-white/10 text-white text-sm font-semibold">
+              Book Another Shoot
             </button>
           </div>
         </div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- TAB 4: MY BOOKINGS (CLIENT TRACKER)                       -->
-      <!-- ========================================================= -->
-      <section id="tab-my-bookings" class="hidden space-y-4 animate-fade-up">
-        <div>
-          <h2 class="font-serif text-3xl font-bold text-white">My Bookings</h2>
-          <p class="text-xs text-zinc-400 mt-1">Track your shoot status or look up bookings by phone number.</p>
-        </div>
-
-        <!-- Search by Phone Bar -->
-        <div class="flex gap-2">
-          <input type="tel" id="lookup-phone-input" oninput="renderClientBookings()" placeholder="Filter by WhatsApp phone number..." class="flex-1 bg-card border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold-400" />
-          <button onclick="document.getElementById('lookup-phone-input').value=''; renderClientBookings();" class="px-3.5 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-zinc-300">
-            All
-          </button>
-        </div>
-
-        <div id="client-bookings-list" class="space-y-3">
-          <!-- Populated dynamically -->
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- TAB 5: STUDIO ADMIN DASHBOARD                             -->
+      <!-- TAB 4: ADMIN PANEL (PIN PROTECTED)                        -->
       <!-- ========================================================= -->
       <section id="tab-admin" class="hidden space-y-5 animate-fade-up">
 
         <!-- ADMIN PIN LOCK SCREEN -->
         <div id="admin-lock-screen" class="bg-card border border-white/10 rounded-3xl p-6 text-center space-y-4 mt-4">
-          <div class="w-14 h-14 rounded-2xl bg-gold-500/15 border border-gold-400/30 text-gold-400 flex items-center justify-center mx-auto">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-gold-400 flex items-center justify-center mx-auto">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
             </svg>
           </div>
           <div>
-            <h2 class="font-serif text-2xl font-bold text-white">Studio Owner Access</h2>
-            <p class="text-xs text-zinc-400 mt-1">Enter your 4-digit Admin PIN to manage bookings &amp; packages.</p>
+            <h2 class="font-serif text-2xl font-bold text-white">Studio Admin Access</h2>
+            <p class="text-xs text-slate-400 mt-1">Enter your Admin PIN to manage bookings, edit prices &amp; sync settings.</p>
           </div>
           <form onsubmit="unlockAdmin(event)" class="space-y-3 max-w-xs mx-auto">
             <input type="password" id="admin-pin-input" maxlength="6" inputmode="numeric" required placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold bg-obsidian border border-white/15 rounded-xl py-3 text-white focus:outline-none focus:border-gold-400" />
-            <button type="submit" class="w-full gold-gradient text-obsidian font-bold text-sm py-3 rounded-xl shadow-lg shadow-gold-500/20">
-              Unlock Dashboard
+            <button type="submit" class="w-full gold-gradient text-obsidian font-bold text-sm py-3 rounded-xl shadow-lg shadow-amber-500/20">
+              Unlock Admin Panel
             </button>
           </form>
-          <p class="text-[11px] text-zinc-500">Default Demo PIN: <span class="text-zinc-300 font-mono">1234</span> (Changeable inside Settings)</p>
+          <p class="text-[11px] text-slate-500">Default PIN: <span class="text-slate-300 font-mono">1234</span></p>
         </div>
 
         <!-- UNLOCKED ADMIN WORKSPACE -->
         <div id="admin-workspace" class="hidden space-y-5">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="font-serif text-2xl font-bold text-white">Studio Dashboard</h2>
-              <p class="text-xs text-zinc-400">Manage outdoor shoot schedules &amp; settings</p>
+              <h2 class="font-serif text-2xl font-bold text-white">Studio Admin</h2>
+              <p class="text-xs text-slate-400">Manage bookings, package prices &amp; cloud sync</p>
             </div>
-            <button onclick="lockAdmin()" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-zinc-300">
+            <button onclick="lockAdmin()" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-slate-300">
               Lock
             </button>
           </div>
 
-          <!-- KPI Stats Grid -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="bg-card border border-white/10 rounded-2xl p-3.5">
-              <p class="text-[11px] text-zinc-400">Total Bookings</p>
-              <p id="stat-total-bookings" class="text-2xl font-bold text-white mt-0.5">0</p>
+          <!-- KPI Summary Strip -->
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-card border border-white/10 rounded-2xl p-3">
+              <p class="text-[10px] text-slate-400 uppercase">Bookings</p>
+              <p id="stat-total-bookings" class="text-xl font-bold text-white mt-0.5">0</p>
             </div>
-            <div class="bg-card border border-amber-500/30 rounded-2xl p-3.5">
-              <p class="text-[11px] text-amber-400">Pending Approval</p>
-              <p id="stat-pending-bookings" class="text-2xl font-bold text-amber-400 mt-0.5">0</p>
+            <div class="bg-card border border-amber-500/30 rounded-2xl p-3">
+              <p class="text-[10px] text-amber-400 uppercase">Pending</p>
+              <p id="stat-pending-bookings" class="text-xl font-bold text-amber-400 mt-0.5">0</p>
             </div>
-            <div class="bg-card border border-emerald-500/30 rounded-2xl p-3.5">
-              <p class="text-[11px] text-emerald-400">Confirmed Shoots</p>
-              <p id="stat-confirmed-bookings" class="text-2xl font-bold text-emerald-400 mt-0.5">0</p>
-            </div>
-            <div class="bg-card border border-gold-500/30 rounded-2xl p-3.5">
-              <p class="text-[11px] text-gold-400">Advance Collected</p>
-              <p id="stat-advance-total" class="text-2xl font-bold text-gold-400 mt-0.5">₹0</p>
+            <div class="bg-card border border-emerald-500/30 rounded-2xl p-3">
+              <p class="text-[10px] text-emerald-400 uppercase">Advance</p>
+              <p id="stat-advance-total" class="text-xl font-bold text-emerald-400 mt-0.5">₹0</p>
             </div>
           </div>
 
-          <!-- Admin Sub-Navigation Tabs -->
+          <!-- Admin Sub-Tabs -->
           <div class="grid grid-cols-3 gap-1.5 bg-card p-1 rounded-xl border border-white/10">
             <button onclick="switchAdminSubTab('bookings')" id="admin-sub-btn-bookings" class="py-2 rounded-lg text-xs font-bold gold-gradient text-obsidian transition">
               Bookings
             </button>
-            <button onclick="switchAdminSubTab('catalog')" id="admin-sub-btn-catalog" class="py-2 rounded-lg text-xs font-semibold text-zinc-400 transition">
-              Packages &amp; Photos
+            <button onclick="switchAdminSubTab('packages')" id="admin-sub-btn-packages" class="py-2 rounded-lg text-xs font-semibold text-slate-400 transition">
+              Packages &amp; Prices
             </button>
-            <button onclick="switchAdminSubTab('settings')" id="admin-sub-btn-settings" class="py-2 rounded-lg text-xs font-semibold text-zinc-400 transition">
-              Studio Settings
+            <button onclick="switchAdminSubTab('settings')" id="admin-sub-btn-settings" class="py-2 rounded-lg text-xs font-semibold text-slate-400 transition">
+              Studio &amp; Sync
             </button>
           </div>
 
           <!-- SUB-TAB A: BOOKINGS MANAGER -->
           <div id="admin-sub-bookings" class="space-y-3">
-            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-              <button onclick="setAdminBookingFilter('All')" class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-gold-500 text-obsidian">All</button>
-              <button onclick="setAdminBookingFilter('Pending')" class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-card text-zinc-300 border border-white/10">Pending</button>
-              <button onclick="setAdminBookingFilter('Confirmed')" class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-card text-zinc-300 border border-white/10">Confirmed</button>
-              <button onclick="setAdminBookingFilter('Completed')" class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-card text-zinc-300 border border-white/10">Completed</button>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex gap-1.5">
+                <button onclick="setAdminBookingFilter('Pending')" class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-card text-slate-300 border border-white/10">Pending</button>
+                <button onclick="setAdminBookingFilter('Confirmed')" class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-card text-slate-300 border border-white/10">Confirmed</button>
+                <button onclick="setAdminBookingFilter('All')" class="admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-obsidian">All</button>
+              </div>
+              <button onclick="syncFromCloud(true)" class="px-2.5 py-1.5 rounded-lg bg-white/10 text-[11px] font-semibold text-gold-400">
+                ↻ Sync
+              </button>
             </div>
-            <div id="admin-bookings-list" class="space-y-3">
-              <!-- Populated dynamically -->
-            </div>
+            <div id="admin-bookings-list" class="space-y-3"></div>
           </div>
 
-          <!-- SUB-TAB B: PACKAGES & PORTFOLIO MANAGER -->
-          <div id="admin-sub-catalog" class="hidden space-y-5">
+          <!-- SUB-TAB B: PACKAGES & PRICES EDITOR -->
+          <div id="admin-sub-packages" class="hidden space-y-4">
+            <!-- Global Save & Sync Bar -->
+            <div class="bg-card border border-amber-400/35 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold text-white">Publish Price Changes</p>
+                <p class="text-[11px] text-slate-400">Saves locally &amp; syncs to Google Sheets</p>
+              </div>
+              <button type="button" onclick="saveAndSyncPackages()" class="px-4 py-2.5 rounded-xl gold-gradient text-obsidian font-bold text-xs shadow-lg shadow-amber-500/20 active:scale-[0.98] transition">
+                Save &amp; Sync Prices
+              </button>
+            </div>
+
+            <!-- Editable Package Cards List -->
+            <div id="admin-packages-editor-list" class="space-y-3"></div>
+
             <!-- Add New Package Form -->
             <form onsubmit="adminAddPackage(event)" class="bg-card border border-white/10 rounded-2xl p-4 space-y-3">
               <h3 class="text-sm font-bold text-gold-400">+ Add New Outdoor Package</h3>
-              <input type="text" id="new-pkg-title" required placeholder="Package Title (e.g., Maternity Sunset Shoot)" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
               <div class="grid grid-cols-2 gap-2">
-                <input type="number" id="new-pkg-price" required placeholder="Full Price (₹)" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
-                <input type="number" id="new-pkg-advance" required placeholder="Advance Required (₹)" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
+                <input type="text" id="new-pkg-title" required placeholder="Package Title" class="col-span-2 bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
+                <select id="new-pkg-category" class="bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white">
+                  <option value="Pre-Wedding">Pre-Wedding</option>
+                  <option value="Weddings">Weddings</option>
+                  <option value="Newborn & Kids">Newborn &amp; Kids</option>
+                  <option value="Events">Events</option>
+                </select>
+                <input type="text" id="new-pkg-duration" required placeholder="Duration (e.g., 4 Hours)" class="bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
+                <input type="number" id="new-pkg-price" required min="0" placeholder="Total Price (₹)" class="bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
+                <input type="number" id="new-pkg-advance" required min="0" placeholder="Advance Amount (₹)" class="bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
               </div>
-              <input type="text" id="new-pkg-deliverables" required placeholder="Deliverables (e.g., 3 Hours, 35 Edited Photos, Reel)" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
-              <button type="submit" class="w-full py-2.5 rounded-xl gold-gradient text-obsidian font-bold text-xs">
-                Save Package
+              <textarea id="new-pkg-deliverables" rows="2" required placeholder="Deliverables (comma-separated, e.g., 50 Edited Photos, 4K Reel, Drone Shots)" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-white font-bold text-xs transition">
+                + Add Package to List
               </button>
             </form>
 
-            <!-- Existing Packages List -->
-            <div class="space-y-2">
-              <h4 class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Current Packages</h4>
-              <div id="admin-packages-list" class="space-y-2"></div>
+            <!-- Reset Defaults -->
+            <div class="text-center pt-1">
+              <button type="button" onclick="resetPackagesToDefault()" class="text-xs text-slate-400 hover:text-rose-400 underline">
+                Reset Packages &amp; Prices to Defaults
+              </button>
             </div>
-
-            <!-- Add Portfolio Photo Form -->
-            <form onsubmit="adminAddPortfolio(event)" class="bg-card border border-white/10 rounded-2xl p-4 space-y-3">
-              <h3 class="text-sm font-bold text-gold-400">+ Add Portfolio Showcase Photo</h3>
-              <input type="text" id="new-photo-title" required placeholder="Photo Caption (e.g., Munnar Pre-Wedding)" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
-              <select id="new-photo-category" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white">
-                <option value="Weddings">Weddings</option>
-                <option value="Pre-Wedding">Pre-Wedding</option>
-                <option value="Newborn & Kids">Newborn &amp; Kids</option>
-                <option value="Birthdays">Birthdays</option>
-              </select>
-              <input type="url" id="new-photo-url" required placeholder="Direct Image URL (https://...)" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-white font-bold text-xs">
-                Add to Portfolio Gallery
-              </button>
-            </form>
           </div>
 
-          <!-- SUB-TAB C: STUDIO SETTINGS & FREE GOOGLE SHEETS SYNC -->
+          <!-- SUB-TAB C: STUDIO & GOOGLE SHEETS TWO-WAY SYNC SETTINGS -->
           <div id="admin-sub-settings" class="hidden space-y-4">
             <form onsubmit="saveStudioSettings(event)" class="bg-card border border-white/10 rounded-2xl p-4 space-y-3">
-              <h3 class="text-sm font-bold text-gold-400">Studio Profile &amp; UPI Payment</h3>
+              <h3 class="text-sm font-bold text-gold-400">Studio Profile &amp; Sync Settings</h3>
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Studio Name</label>
+                <label class="block text-[11px] text-slate-400 mb-1">Studio Name</label>
                 <input type="text" id="set-studio-name" required class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
               </div>
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Studio WhatsApp Number (with 91 country code)</label>
-                <input type="text" id="set-studio-phone" required placeholder="919876543210" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Studio UPI ID (for Advance Payments)</label>
+                <label class="block text-[11px] text-slate-400 mb-1">Studio UPI ID (for Advance QR)</label>
                 <input type="text" id="set-studio-upi" required placeholder="yourname@okaxis" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
               </div>
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Admin Dashboard PIN</label>
+                <label class="block text-[11px] text-slate-400 mb-1">Studio WhatsApp Number (with 91 country code)</label>
+                <input type="text" id="set-studio-phone" required placeholder="919876543210" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Admin Panel PIN</label>
                 <input type="text" id="set-admin-pin" required maxlength="6" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
               </div>
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Optional Google Apps Script Webhook URL (Free Cloud Sync)</label>
+                <label class="block text-[11px] text-slate-400 mb-1">Google Apps Script Web App URL (Two-Way Sync)</label>
                 <input type="url" id="set-webhook-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
+                <p class="text-[10px] text-slate-400 mt-1">Connecting this URL syncs your updated package prices &amp; bookings across all client devices.</p>
               </div>
-              <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-obsidian font-bold text-xs shadow-lg shadow-gold-500/20">
-                Save Studio Settings
+              <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-obsidian font-bold text-xs shadow-lg shadow-amber-500/20">
+                Save Studio &amp; Sync Settings
               </button>
             </form>
 
-            <!-- Free Google Sheet Sync Helper Box -->
-            <div class="bg-card border border-white/10 rounded-2xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h4 class="text-xs font-bold text-white">Free Google Sheet Backup (Optional)</h4>
-                <button type="button" onclick="copyAppsScript()" class="px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-400 text-[11px] font-semibold">
-                  Copy Script
-                </button>
-              </div>
-              <p class="text-[11px] text-zinc-400 leading-relaxed">
-                Want every booking mirrored to a Google Sheet for free? Create a Google Sheet → Extensions → Apps Script → paste this code → Deploy as Web App (Anyone) → paste the URL above.
-              </p>
-              <pre id="apps-script-code" class="bg-obsidian p-2.5 rounded-xl text-[10px] text-zinc-300 overflow-x-auto border border-white/5 font-mono">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var d = JSON.parse(e.postData.contents);
-  sheet.appendRow([new Date(), d.id, d.name, d.phone, d.packageTitle, d.date, d.slot, d.location, d.advance, d.utr, d.status]);
-  return ContentService.createTextOutput("OK");
+            <!-- Collapsible Google Apps Script Setup Code Box -->
+            <div class="bg-card border border-white/10 rounded-2xl overflow-hidden">
+              <button type="button" onclick="toggleAppsScriptBox()" class="w-full p-4 flex items-center justify-between text-left">
+                <div>
+                  <h4 class="text-xs font-bold text-white">View Google Apps Script Setup Code</h4>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Free 2-way sync for Packages &amp; Bookings via Google Sheets</p>
+                </div>
+                <span id="script-toggle-chevron" class="text-gold-400 text-sm font-bold">▼</span>
+              </button>
+
+              <div id="apps-script-drawer" class="hidden px-4 pb-4 space-y-3 border-t border-white/10 pt-3">
+                <ol class="text-[11px] text-slate-300 space-y-1 list-decimal list-inside">
+                  <li>Open a new <strong>Google Sheet</strong> and click <strong>Extensions → Apps Script</strong>.</li>
+                  <li>Replace any code with the script below and click <strong>Save</strong>.</li>
+                  <li>Click <strong>Deploy → New deployment → Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).</li>
+                  <li>Copy the Web App URL and paste it into the field above.</li>
+                </ol>
+                <div class="flex justify-end">
+                  <button type="button" onclick="copyAppsScript()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-gold-400 text-[11px] font-bold">
+                    1-Click Copy Script
+                  </button>
+                </div>
+                <pre id="apps-script-code" class="bg-obsidian p-3 rounded-xl text-[10px] text-slate-300 overflow-x-auto border border-white/10 font-mono leading-relaxed">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var pkgSheet = ss.getSheetByName("Packages") || ss.insertSheet("Packages");
+  var bkgSheet = ss.getSheetByName("Bookings") || ss.insertSheet("Bookings");
+
+  var pkgRows = pkgSheet.getDataRange().getValues();
+  var packages = [];
+  for (var i = 1; i &lt; pkgRows.length; i++) {
+    if (pkgRows[i][0]) {
+      packages.push({
+        id: String(pkgRows[i][0]),
+        title: String(pkgRows[i][1]),
+        category: String(pkgRows[i][2]),
+        price: Number(pkgRows[i][3]),
+        advance: Number(pkgRows[i][4]),
+        duration: String(pkgRows[i][5]),
+        deliverables: String(pkgRows[i][6]).split("|").map(function(s){ return s.trim(); }).filter(Boolean)
+      });
+    }
+  }
+
+  var bkgRows = bkgSheet.getDataRange().getValues();
+  var bookings = [];
+  for (var j = 1; j &lt; bkgRows.length; j++) {
+    if (bkgRows[j][0]) {
+      bookings.push({
+        id: String(bkgRows[j][0]),
+        name: String(bkgRows[j][1]),
+        phone: String(bkgRows[j][2]),
+        packageTitle: String(bkgRows[j][3]),
+        date: String(bkgRows[j][4]),
+        slot: String(bkgRows[j][5]),
+        location: String(bkgRows[j][6]),
+        totalPrice: Number(bkgRows[j][7]),
+        advance: Number(bkgRows[j][8]),
+        utr: String(bkgRows[j][9]),
+        notes: String(bkgRows[j][10]),
+        status: String(bkgRows[j][11]) || "Pending"
+      });
+    }
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({
+    packages: packages,
+    bookings: bookings.reverse()
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var payload = JSON.parse(e.postData.contents);
+
+  if (payload.action === "syncPackages") {
+    var pkgSheet = ss.getSheetByName("Packages") || ss.insertSheet("Packages");
+    pkgSheet.clear();
+    pkgSheet.appendRow(["ID", "Title", "Category", "Price", "Advance", "Duration", "Deliverables"]);
+    payload.packages.forEach(function(p) {
+      pkgSheet.appendRow([p.id, p.title, p.category, p.price, p.advance, p.duration, (p.deliverables || []).join(" | ")]);
+    });
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  var bkgSheet = ss.getSheetByName("Bookings") || ss.insertSheet("Bookings");
+  if (bkgSheet.getLastRow() === 0) {
+    bkgSheet.appendRow(["BookingID", "ClientName", "Phone", "Package", "Date", "Slot", "Location", "TotalPrice", "Advance", "UTR", "Notes", "Status"]);
+  }
+
+  if (payload.action === "updateBookingStatus") {
+    var rows = bkgSheet.getDataRange().getValues();
+    for (var i = 1; i &lt; rows.length; i++) {
+      if (String(rows[i][0]) === String(payload.id)) {
+        bkgSheet.getRange(i + 1, 12).setValue(payload.status);
+        break;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  var b = payload.booking || payload;
+  bkgSheet.appendRow([b.id, b.name, b.phone, b.packageTitle, b.date, b.slot, b.location, b.totalPrice, b.advance, b.utr, b.notes, b.status]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }</pre>
+              </div>
             </div>
           </div>
         </div>
@@ -594,46 +622,36 @@
     </main>
 
     <!-- ========================================================= -->
-    <!-- BOTTOM FIXED MOBILE NAVIGATION BAR                        -->
+    <!-- BOTTOM NAVIGATION BAR (4 TABS)                            -->
     <!-- ========================================================= -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 glass-nav border-t border-white/10 px-2 py-2 flex items-center justify-around">
-      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-gold-400 transition">
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 glass-nav border-t border-white/10 px-2 py-2 grid grid-cols-4 items-center">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-gold-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
         </svg>
-        <span class="text-[10px] font-semibold">Home</span>
+        <span class="text-[11px] font-semibold">Home</span>
       </button>
 
-      <button onclick="switchTab('packages')" id="nav-packages" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-zinc-400 hover:text-white transition">
+      <button onclick="switchTab('packages')" id="nav-packages" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-slate-400 hover:text-white transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
         </svg>
-        <span class="text-[10px] font-medium">Packages</span>
+        <span class="text-[11px] font-medium">Packages</span>
       </button>
 
-      <!-- Elevated Center Book Button -->
-      <button onclick="switchTab('book')" id="nav-book" class="nav-btn -mt-5 flex flex-col items-center gap-1 transition">
-        <div class="w-12 h-12 rounded-2xl gold-gradient text-obsidian flex items-center justify-center shadow-lg shadow-gold-500/30 border-2 border-obsidian">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
-          </svg>
-        </div>
-        <span class="text-[10px] font-bold text-gold-400">Book</span>
-      </button>
-
-      <button onclick="switchTab('my-bookings')" id="nav-my-bookings" class="nav-btn flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-zinc-400 hover:text-white transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+      <button onclick="switchTab('book')" id="nav-book" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-slate-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
         </svg>
-        <span class="text-[10px] font-medium">My Bookings</span>
+        <span class="text-[11px] font-medium">Book Now</span>
       </button>
 
-      <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn flex flex-col items-center gap-1 py-1 px-2.5 rounded-xl text-zinc-400 hover:text-white transition">
+      <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn flex flex-col items-center gap-1 py-1 rounded-xl text-slate-400 hover:text-white transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
         </svg>
-        <span class="text-[10px] font-medium">Admin</span>
+        <span class="text-[11px] font-medium">Admin</span>
       </button>
     </nav>
   </div>
@@ -651,18 +669,78 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- ANDROID INSTALL APP / ADD TO HOME SCREEN MODAL            -->
+  <!-- EDIT PACKAGE MODAL (ADMIN)                                -->
+  <!-- ========================================================= -->
+  <div id="edit-package-modal" onclick="if(event.target===this) closeEditPackageModal()" class="fixed inset-0 z-50 bg-black/85 hidden items-end sm:items-center justify-center p-4">
+    <form onsubmit="saveEditedPackageModal(event)" class="bg-slate-900 border border-white/15 rounded-3xl w-full max-w-sm p-5 space-y-3.5 animate-fade-up">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-2xl font-bold text-white">Edit Package &amp; Price</h3>
+        <button type="button" onclick="closeEditPackageModal()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+
+      <input type="hidden" id="edit-pkg-id" />
+
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">Package Title *</label>
+        <input type="text" id="edit-pkg-title" required class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Category</label>
+          <select id="edit-pkg-category" class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white">
+            <option value="Pre-Wedding">Pre-Wedding</option>
+            <option value="Weddings">Weddings</option>
+            <option value="Newborn & Kids">Newborn &amp; Kids</option>
+            <option value="Events">Events</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Duration *</label>
+          <input type="text" id="edit-pkg-duration" required class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[11px] text-gold-400 font-semibold mb-1">Total Price (₹) *</label>
+          <input type="number" id="edit-pkg-price" required min="0" class="w-full bg-obsidian border border-amber-400/40 rounded-xl px-3 py-2.5 text-sm font-bold text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-gold-400 font-semibold mb-1">Advance Amount (₹) *</label>
+          <input type="number" id="edit-pkg-advance" required min="0" class="w-full bg-obsidian border border-amber-400/40 rounded-xl px-3 py-2.5 text-sm font-bold text-white" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">Deliverables (comma-separated) *</label>
+        <textarea id="edit-pkg-deliverables" rows="3" required class="w-full bg-obsidian border border-white/15 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeEditPackageModal()" class="flex-1 py-2.5 rounded-xl bg-white/10 text-slate-300 text-xs font-semibold">
+          Cancel
+        </button>
+        <button type="submit" class="flex-1 py-2.5 rounded-xl gold-gradient text-obsidian text-xs font-bold shadow-lg shadow-amber-500/20">
+          Update Package
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ANDROID INSTALL APP MODAL                                 -->
   <!-- ========================================================= -->
   <div id="install-modal" onclick="if(event.target===this) closeInstallModal()" class="fixed inset-0 z-50 bg-black/80 hidden items-end sm:items-center justify-center p-4">
-    <div class="bg-card border border-white/15 rounded-3xl w-full max-w-sm p-5 space-y-4 animate-fade-up">
+    <div class="bg-slate-900 border border-white/15 rounded-3xl w-full max-w-sm p-5 space-y-4 animate-fade-up">
       <div class="flex items-center justify-between">
         <h3 class="font-serif text-2xl font-bold text-white">Install on Android</h3>
-        <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-white/10 text-zinc-300 flex items-center justify-center">✕</button>
+        <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center">✕</button>
       </div>
-      <p class="text-xs text-zinc-300 leading-relaxed">
-        Install <strong class="text-gold-400">Ashmi Studio</strong> directly on your Android home screen as a full-screen mobile app — zero Play Store fees or downloads needed:
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Install <strong class="text-gold-400">Ashmi Studio</strong> directly on your Android home screen as a full-screen mobile app:
       </p>
-      <ol class="text-xs text-zinc-300 space-y-2.5 bg-obsidian p-3.5 rounded-2xl border border-white/10">
+      <ol class="text-xs text-slate-300 space-y-2.5 bg-obsidian p-3.5 rounded-2xl border border-white/10">
         <li><strong class="text-gold-400">1.</strong> Open this link in <strong>Google Chrome</strong> on your Android phone.</li>
         <li><strong class="text-gold-400">2.</strong> Tap the <strong>⋮ (Three Dots)</strong> menu in the top-right corner.</li>
         <li><strong class="text-gold-400">3.</strong> Tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</li>
@@ -680,14 +758,10 @@
   <!-- APPLICATION JAVASCRIPT & STATE ENGINE                     -->
   <!-- ========================================================= -->
   <script>
-    // -----------------------------------------------------------
-    // 1. DEFAULT DATA & LOCAL STORAGE INITIALIZATION
-    // -----------------------------------------------------------
     const STORAGE_KEYS = {
-      SETTINGS: 'ashmi_studio_settings_v1',
-      PACKAGES: 'ashmi_studio_packages_v1',
-      PORTFOLIO: 'ashmi_studio_portfolio_v1',
-      BOOKINGS: 'ashmi_studio_bookings_v1',
+      SETTINGS: 'ashmi_studio_settings_v2',
+      PACKAGES: 'ashmi_studio_packages_v2',
+      BOOKINGS: 'ashmi_studio_bookings_v2',
     };
 
     const DEFAULT_SETTINGS = {
@@ -700,40 +774,44 @@
 
     const DEFAULT_PACKAGES = [
       {
-        id: 'pkg-1',
-        title: 'Outdoor Pre-Wedding Story',
-        price: 18000,
+        id: 'pkg-prewedding',
+        title: 'Outdoor Pre-Wedding',
+        category: 'Pre-Wedding',
+        price: 15000,
         advance: 3000,
-        badge: 'Most Popular',
+        duration: '5 Hours',
         deliverables: ['5 Hours Outdoor Coverage', '60 High-Res Edited Photos', '1 Cinematic Highlight Reel', '4K Drone Aerial Shots'],
       },
       {
-        id: 'pkg-2',
-        title: 'Candid Wedding Outdoor',
+        id: 'pkg-wedding',
+        title: 'Full Wedding Outdoor & Candid',
+        category: 'Weddings',
         price: 35000,
-        advance: 5000,
-        badge: 'Premium',
-        deliverables: ['Full Day Coverage (2 Shooters)', '150 Edited Candid + Traditional Photos', 'Custom Layflat Canvera Album', '4K Teaser Film'],
+        advance: 7000,
+        duration: 'Full Day',
+        deliverables: ['Full Day Coverage (2 Photographers)', '150 Edited Candid + Traditional Photos', 'Custom Layflat Canvera Album', '4K Teaser Film'],
       },
       {
-        id: 'pkg-3',
-        title: 'Newborn & Baby Outdoor/Home',
-        price: 6500,
+        id: 'pkg-newborn',
+        title: 'Newborn & Baby Outdoor',
+        category: 'Newborn & Kids',
+        price: 6000,
         advance: 1500,
-        badge: 'Baby Special',
+        duration: '2.5 Hours',
         deliverables: ['2.5 Hours Gentle Session', '25 Retouched Portraits', 'Themed Props & Wraps Included', 'Online Private Gallery'],
       },
       {
-        id: 'pkg-4',
+        id: 'pkg-birthday',
         title: 'Birthday & Naming Ceremony',
-        price: 8500,
+        category: 'Events',
+        price: 8000,
         advance: 2000,
-        badge: 'Events',
-        deliverables: ['3 Hours Event Coverage', '40 Edited Photos + All Raw', 'Candid Family Portraits', 'Fast 5-Day Delivery'],
+        duration: '3 Hours',
+        deliverables: ['3 Hours Event Coverage', '40 Edited Photos + All Raw Files', 'Candid Family Portraits', 'Fast 5-Day Delivery'],
       },
     ];
 
-    const DEFAULT_PORTFOLIO = [
+    const PORTFOLIO_ITEMS = [
       {
         id: 'pf-1',
         title: 'Golden Hour Beach Vows',
@@ -755,7 +833,7 @@
       {
         id: 'pf-4',
         title: 'First Milestone Cake Smash',
-        category: 'Birthdays',
+        category: 'Events',
         url: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=80',
       },
       {
@@ -772,72 +850,64 @@
       },
     ];
 
-    // Seed 1 sample booking so My Bookings & Admin look alive out-of-the-box
     const SAMPLE_BOOKINGS = [
       {
         id: 'ASH-2026-1001',
-        packageId: 'pkg-1',
-        packageTitle: 'Outdoor Pre-Wedding Story',
-        totalPrice: 18000,
+        packageId: 'pkg-prewedding',
+        packageTitle: 'Outdoor Pre-Wedding',
+        totalPrice: 15000,
         advance: 3000,
         date: '2026-12-14',
-        slot: 'Evening Sunset (4:00 PM - 7:30 PM)',
+        slot: 'Evening Golden Hour',
         location: 'Fort Kochi Beach & Heritage Walk',
         name: 'Rahul & Anjali (Sample)',
         phone: '9876543210',
         notes: 'Sunset drone shots requested',
         utr: '432910482910',
         status: 'Confirmed',
-        createdAt: new Date().toISOString(),
       },
     ];
 
-    // Load or initialize state
     let state = {
       settings: JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS)) || { ...DEFAULT_SETTINGS },
-      packages: JSON.parse(localStorage.getItem(STORAGE_KEYS.PACKAGES)) || [...DEFAULT_PACKAGES],
-      portfolio: JSON.parse(localStorage.getItem(STORAGE_KEYS.PORTFOLIO)) || [...DEFAULT_PORTFOLIO],
+      packages: JSON.parse(localStorage.getItem(STORAGE_KEYS.PACKAGES)) || JSON.parse(JSON.stringify(DEFAULT_PACKAGES)),
       bookings: JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKINGS)) || [...SAMPLE_BOOKINGS],
       activePortfolioCategory: 'All',
       adminUnlocked: false,
       adminBookingFilter: 'All',
-      draftBooking: null,
     };
 
     function persistAll() {
       localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
       localStorage.setItem(STORAGE_KEYS.PACKAGES, JSON.stringify(state.packages));
-      localStorage.setItem(STORAGE_KEYS.PORTFOLIO, JSON.stringify(state.portfolio));
       localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(state.bookings));
     }
 
     // -----------------------------------------------------------
-    // 2. INLINE PWA MANIFEST & INSTALL PROMPT SETUP
+    // PWA EMBEDDED DATA-URI MANIFEST & INSTALL PROMPT
     // -----------------------------------------------------------
     let deferredInstallPrompt = null;
     (function setupManifest() {
+      const svgIcon = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0f172a"/><circle cx="96" cy="96" r="56" fill="#f59e0b"/><text x="96" y="112" font-size="52" font-family="serif" font-weight="bold" fill="#0f172a" text-anchor="middle">AS</text></svg>`
+      );
       const manifestObj = {
         name: state.settings.studioName + ' — Outdoor Booking',
         short_name: state.settings.studioName,
         start_url: '.',
         display: 'standalone',
-        background_color: '#0b0b0d',
-        theme_color: '#0b0b0d',
+        background_color: '#0f172a',
+        theme_color: '#0f172a',
         icons: [
           {
-            src: 'https://placehold.co/192x192/e0a93b/0b0b0d?text=AS',
+            src: `data:image/svg+xml,${svgIcon}`,
             sizes: '192x192',
-            type: 'image/png',
-          },
-          {
-            src: 'https://placehold.co/512x512/e0a93b/0b0b0d?text=AS',
-            sizes: '512x512',
-            type: 'image/png',
+            type: 'image/svg+xml',
           },
         ],
       };
-      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-      document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
+      const encodedManifest = encodeURIComponent(JSON.stringify(manifestObj));
+      document.getElementById('pwa-manifest').setAttribute('href', `data:application/manifest+json,${encodedManifest}`);
     })();
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -866,7 +936,7 @@
     }
 
     // -----------------------------------------------------------
-    // 3. TOAST NOTIFICATIONS & NAVIGATION
+    // TOAST & NAVIGATION
     // -----------------------------------------------------------
     let toastTimer = null;
     function showToast(message, icon = '✦') {
@@ -883,68 +953,60 @@
     }
 
     function switchTab(tabName) {
-      const sections = ['home', 'packages', 'book', 'my-bookings', 'admin'];
-      sections.forEach((sec) => {
+      ['home', 'packages', 'book', 'admin'].forEach((sec) => {
         document.getElementById('tab-' + sec).classList.add('hidden');
         const btn = document.getElementById('nav-' + sec);
-        if (btn && sec !== 'book') {
+        if (btn) {
           btn.classList.remove('text-gold-400');
-          btn.classList.add('text-zinc-400');
+          btn.classList.add('text-slate-400');
         }
       });
 
       document.getElementById('tab-' + tabName).classList.remove('hidden');
       const activeBtn = document.getElementById('nav-' + tabName);
-      if (activeBtn && tabName !== 'book') {
-        activeBtn.classList.remove('text-zinc-400');
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400');
         activeBtn.classList.add('text-gold-400');
       }
 
-      if (tabName === 'my-bookings') renderClientBookings();
+      if (tabName === 'book') updateBookingSummary();
       if (tabName === 'admin' && state.adminUnlocked) renderAdminDashboard();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // -----------------------------------------------------------
-    // 4. HOME & PORTFOLIO RENDERING
+    // HOME & PORTFOLIO RENDERING
     // -----------------------------------------------------------
     function renderPortfolio() {
-      const categories = ['All', 'Weddings', 'Pre-Wedding', 'Newborn & Kids', 'Birthdays'];
-      const filterContainer = document.getElementById('portfolio-filters');
-      filterContainer.innerHTML = categories
+      const categories = ['All', 'Pre-Wedding', 'Weddings', 'Newborn & Kids', 'Events'];
+      document.getElementById('portfolio-filters').innerHTML = categories
         .map((cat) => {
           const active = state.activePortfolioCategory === cat;
           return `<button onclick="setPortfolioCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
             active
-              ? 'gold-gradient text-obsidian shadow-md shadow-gold-500/20'
-              : 'bg-card text-zinc-300 border border-white/10 hover:border-white/25'
+              ? 'gold-gradient text-obsidian shadow-md shadow-amber-500/20'
+              : 'bg-card text-slate-300 border border-white/10 hover:border-white/25'
           }">${cat}</button>`;
         })
         .join('');
 
       const filtered =
         state.activePortfolioCategory === 'All'
-          ? state.portfolio
-          : state.portfolio.filter((item) => item.category === state.activePortfolioCategory);
+          ? PORTFOLIO_ITEMS
+          : PORTFOLIO_ITEMS.filter((item) => item.category === state.activePortfolioCategory);
 
-      const grid = document.getElementById('portfolio-grid');
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p class="col-span-2 text-center text-xs text-zinc-500 py-8">No photos in this category yet.</p>`;
-        return;
-      }
-
-      grid.innerHTML = filtered
+      document.getElementById('portfolio-grid').innerHTML = filtered
         .map(
           (item) => `
-        <div onclick="openLightbox('${item.url.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}', '${item.category}')" class="group relative rounded-2xl overflow-hidden bg-card border border-white/10 aspect-[4/5] cursor-pointer">
+        <div onclick="openLightbox('${item.url}', '${item.title.replace(/'/g, "\\'")}', '${item.category}')" class="group relative rounded-2xl overflow-hidden bg-card border border-white/10 aspect-[4/5] cursor-pointer">
           <img
             src="${item.url}"
-            onerror="this.src='https://placehold.co/400x500/1b1b21/e0a93b?text=${encodeURIComponent(item.category)}'"
+            onerror="this.src='https://placehold.co/400x500/182234/f59e0b?text=${encodeURIComponent(item.category)}'"
             alt="${item.title}"
             loading="lazy"
             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/15 to-transparent"></div>
           <div class="absolute bottom-2.5 left-2.5 right-2.5">
             <span class="text-[9px] uppercase tracking-wider text-gold-400 font-semibold">${item.category}</span>
             <p class="text-xs font-semibold text-white leading-snug line-clamp-1">${item.title}</p>
@@ -976,36 +1038,36 @@
     }
 
     // -----------------------------------------------------------
-    // 5. PACKAGES RENDERING & SELECTION
+    // PACKAGES RENDERING (CLIENT VIEW & BOOKING DROPDOWN)
     // -----------------------------------------------------------
     function renderPackages() {
       const list = document.getElementById('packages-list');
       const select = document.getElementById('book-package');
+      const previousSelectedId = select.value;
 
       list.innerHTML = state.packages
         .map(
           (pkg) => `
-        <div class="bg-card border border-white/10 rounded-3xl p-5 space-y-4 relative overflow-hidden">
+        <div class="bg-card border border-white/10 rounded-3xl p-5 space-y-4">
           <div class="flex items-start justify-between gap-2">
             <div>
-              ${
-                pkg.badge
-                  ? `<span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 text-[10px] font-bold uppercase tracking-wider mb-1.5">${pkg.badge}</span>`
-                  : ''
-              }
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-gold-400 text-[10px] font-bold uppercase tracking-wider">${pkg.category || 'Outdoor'}</span>
+                <span class="text-[11px] text-slate-400">⏱ ${pkg.duration || 'Half Day'}</span>
+              </div>
               <h3 class="font-serif text-2xl font-bold text-white leading-tight">${pkg.title}</h3>
             </div>
             <div class="text-right shrink-0">
               <p class="text-xl font-bold text-gold-400">₹${Number(pkg.price).toLocaleString('en-IN')}</p>
-              <p class="text-[11px] text-zinc-400">Advance: ₹${Number(pkg.advance).toLocaleString('en-IN')}</p>
+              <p class="text-[11px] text-slate-400">Advance: ₹${Number(pkg.advance).toLocaleString('en-IN')}</p>
             </div>
           </div>
 
           <ul class="space-y-2 border-t border-white/10 pt-3">
-            ${pkg.deliverables
+            ${(pkg.deliverables || [])
               .map(
                 (d) => `
-              <li class="flex items-center gap-2 text-xs text-zinc-300">
+              <li class="flex items-center gap-2 text-xs text-slate-300">
                 <span class="text-gold-400 font-bold">✓</span>
                 <span>${d}</span>
               </li>
@@ -1014,8 +1076,8 @@
               .join('')}
           </ul>
 
-          <button onclick="selectPackageAndBook('${pkg.id}')" class="w-full py-3 rounded-xl gold-gradient text-obsidian font-bold text-sm shadow-lg shadow-gold-500/15 active:scale-[0.98] transition">
-            Select &amp; Book This Package
+          <button onclick="selectPackageAndBook('${pkg.id}')" class="w-full py-3 rounded-xl gold-gradient text-obsidian font-bold text-sm shadow-lg shadow-amber-500/15 active:scale-[0.98] transition">
+            Select &amp; Book
           </button>
         </div>
       `
@@ -1029,18 +1091,22 @@
         )
         .join('');
 
-      updateBookingSummaryPreview();
+      if (previousSelectedId && state.packages.some((p) => p.id === previousSelectedId)) {
+        select.value = previousSelectedId;
+      }
+
+      updateBookingSummary();
     }
 
     function selectPackageAndBook(pkgId) {
-      resetBookingFlow();
+      resetBookingForm();
       document.getElementById('book-package').value = pkgId;
-      updateBookingSummaryPreview();
+      updateBookingSummary();
       switchTab('book');
     }
 
     // -----------------------------------------------------------
-    // 6. INTERACTIVE BOOKING & UPI PAYMENT ENGINE
+    // BOOK NOW & DYNAMIC UPI QR GENERATOR
     // -----------------------------------------------------------
     function initDateConstraints() {
       const tomorrow = new Date();
@@ -1051,12 +1117,27 @@
       if (!dateInput.value) dateInput.value = minStr;
     }
 
-    function updateBookingSummaryPreview() {
+    function updateBookingSummary() {
       const pkgId = document.getElementById('book-package').value;
       const pkg = state.packages.find((p) => p.id === pkgId) || state.packages[0];
       if (!pkg) return;
-      document.getElementById('summary-total-price').textContent = '₹' + Number(pkg.price).toLocaleString('en-IN');
-      document.getElementById('summary-advance-price').textContent = '₹' + Number(pkg.advance).toLocaleString('en-IN');
+
+      const total = Number(pkg.price) || 0;
+      const advance = Number(pkg.advance) || 0;
+      const balance = Math.max(0, total - advance);
+
+      document.getElementById('summary-total-price').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('summary-advance-price').textContent = '₹' + advance.toLocaleString('en-IN');
+      document.getElementById('summary-balance-price').textContent = '₹' + balance.toLocaleString('en-IN');
+
+      // Update live UPI QR Code & Deep Link
+      const upiId = state.settings.upiId;
+      const studioEncoded = encodeURIComponent(state.settings.studioName);
+      const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${studioEncoded}&am=${advance}&cu=INR`;
+
+      document.getElementById('display-upi-id').textContent = upiId;
+      document.getElementById('upi-deep-link').href = upiUri;
+      document.getElementById('upi-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
     }
 
     function checkDateAvailability() {
@@ -1073,7 +1154,7 @@
         alertBox.innerHTML = `<span>⚠️</span><span>Note: Another shoot (${conflict.slot}) is already confirmed on this date. You can still request an alternate time slot!</span>`;
       } else {
         alertBox.className = 'rounded-xl p-3 text-xs flex items-start gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300';
-        alertBox.innerHTML = `<span>✓</span><span>Great news! ${chosenDate} is currently open for outdoor shoots.</span>`;
+        alertBox.innerHTML = `<span>✓</span><span>Great news! ${chosenDate} is open for outdoor shoots.</span>`;
       }
     }
 
@@ -1096,13 +1177,45 @@
       );
     }
 
-    function goToPaymentStep(e) {
+    function toggleUtrInput() {
+      const payAtStudio = document.getElementById('pay-at-studio-toggle').checked;
+      const utrInput = document.getElementById('book-utr');
+      if (payAtStudio) {
+        utrInput.required = false;
+        utrInput.disabled = true;
+        utrInput.value = '';
+        utrInput.placeholder = 'Cash payment selected';
+      } else {
+        utrInput.required = true;
+        utrInput.disabled = false;
+        utrInput.placeholder = 'Enter 12-digit UPI Ref / UTR Number';
+      }
+    }
+
+    function copyUpiId() {
+      const temp = document.createElement('textarea');
+      temp.value = state.settings.upiId;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Studio UPI ID copied!', '📋');
+    }
+
+    async function submitFinalBooking(e) {
       e.preventDefault();
       const pkgId = document.getElementById('book-package').value;
       const pkg = state.packages.find((p) => p.id === pkgId);
       if (!pkg) return;
 
-      state.draftBooking = {
+      const payAtStudio = document.getElementById('pay-at-studio-toggle').checked;
+      const utrVal = payAtStudio ? 'Pay at Studio (Cash)' : document.getElementById('book-utr').value.trim();
+
+      const randomCode = Math.floor(1000 + Math.random() * 9000);
+      const bookingId = `ASH-${new Date().getFullYear()}-${randomCode}`;
+
+      const newBooking = {
+        id: bookingId,
         packageId: pkg.id,
         packageTitle: pkg.title,
         totalPrice: Number(pkg.price),
@@ -1113,198 +1226,66 @@
         name: document.getElementById('book-name').value.trim(),
         phone: document.getElementById('book-phone').value.trim(),
         notes: document.getElementById('book-notes').value.trim(),
-      };
-
-      // Build dynamic UPI Intent URL & QR Code
-      const upiId = state.settings.upiId;
-      const studioEncoded = encodeURIComponent(state.settings.studioName);
-      const noteEncoded = encodeURIComponent('Shoot Advance - ' + state.draftBooking.name);
-      const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${studioEncoded}&am=${state.draftBooking.advance}&cu=INR&tn=${noteEncoded}`;
-
-      document.getElementById('pay-advance-display').textContent = '₹' + state.draftBooking.advance.toLocaleString('en-IN');
-      document.getElementById('pay-package-title').textContent = `${pkg.title} • ${state.draftBooking.date}`;
-      document.getElementById('display-upi-id').textContent = upiId;
-      document.getElementById('upi-deep-link').href = upiUri;
-      document.getElementById('upi-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
-
-      // Switch visual steps
-      document.getElementById('booking-step-1').classList.add('hidden');
-      document.getElementById('booking-step-2').classList.remove('hidden');
-      document.getElementById('step-badge-2').className = 'w-7 h-7 rounded-full gold-gradient text-obsidian font-bold text-xs flex items-center justify-center';
-      document.getElementById('step-label-2').className = 'text-xs font-semibold text-white';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function backToStep1() {
-      document.getElementById('booking-step-2').classList.add('hidden');
-      document.getElementById('booking-step-1').classList.remove('hidden');
-      document.getElementById('step-badge-2').className = 'w-7 h-7 rounded-full bg-white/10 text-zinc-400 font-bold text-xs flex items-center justify-center';
-      document.getElementById('step-label-2').className = 'text-xs font-medium text-zinc-400';
-    }
-
-    function toggleUtrInput() {
-      const payAtStudio = document.getElementById('pay-at-studio-toggle').checked;
-      const utrInput = document.getElementById('book-utr');
-      const wrapper = document.getElementById('utr-input-wrapper');
-      if (payAtStudio) {
-        utrInput.required = false;
-        wrapper.classList.add('opacity-40', 'pointer-events-none');
-      } else {
-        utrInput.required = true;
-        wrapper.classList.remove('opacity-40', 'pointer-events-none');
-      }
-    }
-
-    function copyUpiId() {
-      const text = state.settings.upiId;
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      showToast('Studio UPI ID copied!', '📋');
-    }
-
-    async function submitFinalBooking(e) {
-      e.preventDefault();
-      if (!state.draftBooking) return;
-
-      const payAtStudio = document.getElementById('pay-at-studio-toggle').checked;
-      const utrVal = payAtStudio ? 'Pay at Studio (Cash)' : document.getElementById('book-utr').value.trim();
-
-      const randomCode = Math.floor(1000 + Math.random() * 9000);
-      const bookingId = `ASH-${new Date().getFullYear()}-${randomCode}`;
-
-      const newBooking = {
-        id: bookingId,
-        ...state.draftBooking,
         utr: utrVal,
         status: 'Pending',
-        createdAt: new Date().toISOString(),
       };
 
       state.bookings.unshift(newBooking);
       persistAll();
 
-      // Optional Google Apps Script Cloud Sync if Studio Owner configured it
+      // Push booking to Google Apps Script Web App URL if configured
       if (state.settings.webhookUrl) {
         try {
           fetch(state.settings.webhookUrl, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(newBooking),
+            body: JSON.stringify({ action: 'addBooking', booking: newBooking }),
           });
         } catch (err) {
-          console.warn('Webhook sync skipped:', err);
+          console.warn('Cloud booking push error:', err);
         }
       }
 
-      // Render Success Receipt
-      document.getElementById('booking-step-2').classList.add('hidden');
+      // Display Confirmation Receipt
+      document.getElementById('booking-form').classList.add('hidden');
       document.getElementById('booking-success-card').classList.remove('hidden');
       document.getElementById('receipt-booking-id').textContent = bookingId;
 
       document.getElementById('receipt-details').innerHTML = `
-        <div class="flex justify-between"><span class="text-zinc-400">Client:</span><span class="text-white font-semibold">${newBooking.name}</span></div>
-        <div class="flex justify-between"><span class="text-zinc-400">Package:</span><span class="text-white font-semibold">${newBooking.packageTitle}</span></div>
-        <div class="flex justify-between"><span class="text-zinc-400">Date &amp; Slot:</span><span class="text-white font-semibold">${newBooking.date}</span></div>
-        <div class="flex justify-between"><span class="text-zinc-400">Location:</span><span class="text-white font-semibold truncate max-w-[180px]">${newBooking.location}</span></div>
-        <div class="flex justify-between"><span class="text-zinc-400">Advance Paid:</span><span class="text-gold-400 font-bold">₹${newBooking.advance.toLocaleString('en-IN')} (${newBooking.utr})</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Client:</span><span class="text-white font-semibold">${newBooking.name}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Package:</span><span class="text-white font-semibold">${newBooking.packageTitle}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Date &amp; Slot:</span><span class="text-white font-semibold">${newBooking.date} (${newBooking.slot})</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Location:</span><span class="text-white font-semibold truncate max-w-[180px]">${newBooking.location}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Total / Advance:</span><span class="text-gold-400 font-bold">₹${newBooking.totalPrice.toLocaleString('en-IN')} / ₹${newBooking.advance.toLocaleString('en-IN')}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Payment Ref:</span><span class="text-white font-mono">${newBooking.utr}</span></div>
       `;
 
       const waMsg = encodeURIComponent(
-        `Hello ${state.settings.studioName}! I just booked an outdoor shoot.\n\n` +
+        `Hello ${state.settings.studioName}! I have booked an outdoor shoot.\n\n` +
           `• Booking ID: ${newBooking.id}\n` +
           `• Name: ${newBooking.name}\n` +
-          `• Package: ${newBooking.packageTitle}\n` +
+          `• Package: ${newBooking.packageTitle} (₹${newBooking.totalPrice})\n` +
           `• Date: ${newBooking.date} (${newBooking.slot})\n` +
           `• Location: ${newBooking.location}\n` +
-          `• Advance Ref: ₹${newBooking.advance} (${newBooking.utr})`
+          `• Advance Paid: ₹${newBooking.advance} (UTR: ${newBooking.utr})`
       );
       document.getElementById('receipt-whatsapp-btn').href = `https://wa.me/${state.settings.studioPhone}?text=${waMsg}`;
-      showToast('Booking submitted successfully!', '🎉');
+      showToast('Booking saved successfully!', '🎉');
     }
 
-    function resetBookingFlow() {
+    function resetBookingForm() {
       document.getElementById('booking-success-card').classList.add('hidden');
-      document.getElementById('booking-step-2').classList.add('hidden');
-      document.getElementById('booking-step-1').classList.remove('hidden');
-      document.getElementById('booking-step-1').reset();
-      document.getElementById('book-utr').value = '';
+      document.getElementById('booking-form').classList.remove('hidden');
+      document.getElementById('booking-form').reset();
       document.getElementById('pay-at-studio-toggle').checked = false;
       toggleUtrInput();
       initDateConstraints();
-      updateBookingSummaryPreview();
-      backToStep1();
+      updateBookingSummary();
     }
 
     // -----------------------------------------------------------
-    // 7. MY BOOKINGS (CLIENT VIEW)
-    // -----------------------------------------------------------
-    function getStatusBadge(status) {
-      const styles = {
-        Pending: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-        Confirmed: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
-        Completed: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
-        Cancelled: 'bg-rose-500/15 text-rose-400 border-rose-500/30',
-      };
-      const labels = {
-        Pending: 'Pending Verification',
-        Confirmed: 'Confirmed ✓',
-        Completed: 'Completed',
-        Cancelled: 'Cancelled',
-      };
-      return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${styles[status] || styles.Pending}">${labels[status] || status}</span>`;
-    }
-
-    function renderClientBookings() {
-      const query = document.getElementById('lookup-phone-input').value.trim();
-      const filtered = query
-        ? state.bookings.filter((b) => b.phone.includes(query) || b.id.toLowerCase().includes(query.toLowerCase()))
-        : state.bookings;
-
-      const container = document.getElementById('client-bookings-list');
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-card border border-white/10 rounded-3xl p-8 text-center space-y-3">
-            <p class="text-sm font-semibold text-zinc-300">No bookings found</p>
-            <p class="text-xs text-zinc-500">Reserve your outdoor shoot date in less than 60 seconds.</p>
-            <button onclick="switchTab('book')" class="px-5 py-2.5 rounded-xl gold-gradient text-obsidian font-bold text-xs">Book Now</button>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered
-        .map((b) => {
-          const waText = encodeURIComponent(`Hi ${state.settings.studioName}, checking status for Booking ID: ${b.id} (${b.packageTitle} on ${b.date}).`);
-          return `
-          <div class="bg-card border border-white/10 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-xs font-bold text-gold-400">${b.id}</span>
-              ${getStatusBadge(b.status)}
-            </div>
-            <div>
-              <h4 class="font-serif text-xl font-bold text-white">${b.packageTitle}</h4>
-              <p class="text-xs text-zinc-400 mt-0.5">${b.date} • ${b.slot}</p>
-              <p class="text-xs text-zinc-400 mt-0.5">📍 ${b.location}</p>
-            </div>
-            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-              <span class="text-zinc-400">Advance: <strong class="text-white">₹${Number(b.advance).toLocaleString('en-IN')}</strong></span>
-              <a href="https://wa.me/${state.settings.studioPhone}?text=${waText}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 font-semibold">
-                Chat on WhatsApp
-              </a>
-            </div>
-          </div>
-        `;
-        })
-        .join('');
-    }
-
-    // -----------------------------------------------------------
-    // 8. STUDIO ADMIN DASHBOARD
+    // ADMIN PANEL: AUTH & NAVIGATION
     // -----------------------------------------------------------
     function unlockAdmin(e) {
       e.preventDefault();
@@ -1315,9 +1296,9 @@
         document.getElementById('admin-lock-screen').classList.add('hidden');
         document.getElementById('admin-workspace').classList.remove('hidden');
         renderAdminDashboard();
-        showToast('Welcome back, Studio Owner!', '🔓');
+        showToast('Admin panel unlocked', '🔓');
       } else {
-        showToast('Incorrect PIN. Default is 1234', '❌');
+        showToast('Incorrect PIN (Default is 1234)', '❌');
       }
     }
 
@@ -1328,50 +1309,57 @@
     }
 
     function switchAdminSubTab(sub) {
-      ['bookings', 'catalog', 'settings'].forEach((tab) => {
+      ['bookings', 'packages', 'settings'].forEach((tab) => {
         document.getElementById('admin-sub-' + tab).classList.add('hidden');
-        const btn = document.getElementById('admin-sub-btn-' + tab);
-        btn.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-400 transition';
+        document.getElementById('admin-sub-btn-' + tab).className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 transition';
       });
       document.getElementById('admin-sub-' + sub).classList.remove('hidden');
       document.getElementById('admin-sub-btn-' + sub).className = 'py-2 rounded-lg text-xs font-bold gold-gradient text-obsidian transition';
     }
 
+    function renderAdminDashboard() {
+      const total = state.bookings.length;
+      const pending = state.bookings.filter((b) => b.status === 'Pending').length;
+      const collected = state.bookings
+        .filter((b) => b.status === 'Confirmed')
+        .reduce((sum, b) => sum + Number(b.advance || 0), 0);
+
+      document.getElementById('stat-total-bookings').textContent = total;
+      document.getElementById('stat-pending-bookings').textContent = pending;
+      document.getElementById('stat-advance-total').textContent = '₹' + collected.toLocaleString('en-IN');
+
+      renderAdminBookingsList();
+      renderAdminPackagesEditor();
+
+      document.getElementById('set-studio-name').value = state.settings.studioName;
+      document.getElementById('set-studio-upi').value = state.settings.upiId;
+      document.getElementById('set-studio-phone').value = state.settings.studioPhone;
+      document.getElementById('set-admin-pin').value = state.settings.adminPin;
+      document.getElementById('set-webhook-url').value = state.settings.webhookUrl || '';
+    }
+
+    // -----------------------------------------------------------
+    // ADMIN SUB-TAB A: BOOKINGS MANAGER
+    // -----------------------------------------------------------
     function setAdminBookingFilter(filter) {
       state.adminBookingFilter = filter;
       document.querySelectorAll('.admin-filter-pill').forEach((btn) => {
         if (btn.textContent.trim() === filter) {
-          btn.className = 'admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-gold-500 text-obsidian';
+          btn.className = 'admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500 text-obsidian';
         } else {
-          btn.className = 'admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-card text-zinc-300 border border-white/10';
+          btn.className = 'admin-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-card text-slate-300 border border-white/10';
         }
       });
       renderAdminBookingsList();
     }
 
-    function renderAdminDashboard() {
-      // KPIs
-      const total = state.bookings.length;
-      const pending = state.bookings.filter((b) => b.status === 'Pending').length;
-      const confirmed = state.bookings.filter((b) => b.status === 'Confirmed').length;
-      const collected = state.bookings
-        .filter((b) => b.status === 'Confirmed' || b.status === 'Completed')
-        .reduce((sum, b) => sum + Number(b.advance || 0), 0);
-
-      document.getElementById('stat-total-bookings').textContent = total;
-      document.getElementById('stat-pending-bookings').textContent = pending;
-      document.getElementById('stat-confirmed-bookings').textContent = confirmed;
-      document.getElementById('stat-advance-total').textContent = '₹' + collected.toLocaleString('en-IN');
-
-      renderAdminBookingsList();
-      renderAdminPackagesList();
-
-      // Populate Settings Form
-      document.getElementById('set-studio-name').value = state.settings.studioName;
-      document.getElementById('set-studio-phone').value = state.settings.studioPhone;
-      document.getElementById('set-studio-upi').value = state.settings.upiId;
-      document.getElementById('set-admin-pin').value = state.settings.adminPin;
-      document.getElementById('set-webhook-url').value = state.settings.webhookUrl || '';
+    function getStatusBadge(status) {
+      const styles = {
+        Pending: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+        Confirmed: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+        Cancelled: 'bg-rose-500/15 text-rose-400 border-rose-500/30',
+      };
+      return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${styles[status] || styles.Pending}">${status}</span>`;
     }
 
     function renderAdminBookingsList() {
@@ -1382,22 +1370,22 @@
           : state.bookings.filter((b) => b.status === state.adminBookingFilter);
 
       if (filtered.length === 0) {
-        list.innerHTML = `<p class="text-center text-xs text-zinc-500 py-6">No bookings under "${state.adminBookingFilter}".</p>`;
+        list.innerHTML = `<p class="text-center text-xs text-slate-400 py-8 bg-card rounded-2xl border border-white/10">No bookings under "${state.adminBookingFilter}".</p>`;
         return;
       }
 
       list.innerHTML = filtered
         .map((b) => {
-          const cleanPhone = b.phone.replace(/\D/g, '');
+          const cleanPhone = String(b.phone).replace(/\D/g, '');
           const waPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
           const confirmMsg = encodeURIComponent(
             `Hello ${b.name}! Your outdoor shoot with *${state.settings.studioName}* is *CONFIRMED* ✅\n\n` +
               `• Booking ID: ${b.id}\n` +
               `• Package: ${b.packageTitle}\n` +
               `• Date: ${b.date}\n` +
-              `• Time: ${b.slot}\n` +
+              `• Slot: ${b.slot}\n` +
               `• Location: ${b.location}\n\n` +
-              `We look forward to capturing your special moments!`
+              `Thank you for choosing ${state.settings.studioName}!`
           );
 
           return `
@@ -1412,25 +1400,20 @@
 
             <div class="bg-obsidian rounded-xl p-3 text-xs space-y-1 border border-white/5">
               <p class="text-white font-semibold">${b.packageTitle}</p>
-              <p class="text-zinc-400">📅 ${b.date} • ${b.slot}</p>
-              <p class="text-zinc-400">📍 ${b.location}</p>
-              <p class="text-gold-400">💳 Advance: ₹${Number(b.advance).toLocaleString('en-IN')} • Ref: <span class="font-mono">${b.utr}</span></p>
-              ${b.notes ? `<p class="text-zinc-400 italic">“${b.notes}”</p>` : ''}
+              <p class="text-slate-400">📅 ${b.date} • ${b.slot}</p>
+              <p class="text-slate-400">📍 ${b.location}</p>
+              <p class="text-gold-400">💳 Advance: ₹${Number(b.advance).toLocaleString('en-IN')} • UTR: <span class="font-mono">${b.utr}</span></p>
+              ${b.notes ? `<p class="text-slate-400 italic">“${b.notes}”</p>` : ''}
             </div>
 
             <div class="flex flex-wrap gap-2">
               ${
                 b.status !== 'Confirmed'
-                  ? `<button onclick="updateBookingStatus('${b.id}', 'Confirmed')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold">Approve &amp; Confirm</button>`
-                  : ''
-              }
-              ${
-                b.status === 'Confirmed'
-                  ? `<button onclick="updateBookingStatus('${b.id}', 'Completed')" class="flex-1 py-2 px-3 rounded-xl bg-sky-600 text-white text-xs font-bold">Mark Completed</button>`
+                  ? `<button onclick="updateBookingStatus('${b.id}', 'Confirmed')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold">Approve</button>`
                   : ''
               }
               <a href="https://wa.me/${waPhone}?text=${confirmMsg}" target="_blank" class="py-2 px-3 rounded-xl bg-white/10 text-emerald-400 text-xs font-semibold">
-                WhatsApp Client
+                WhatsApp
               </a>
               ${
                 b.status !== 'Cancelled'
@@ -1452,6 +1435,19 @@
         persistAll();
         renderAdminDashboard();
         showToast(`Booking ${id} marked ${newStatus}`, '✓');
+
+        if (state.settings.webhookUrl) {
+          try {
+            fetch(state.settings.webhookUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'updateBookingStatus', id, status: newStatus }),
+            });
+          } catch (err) {
+            console.warn('Cloud status sync error:', err);
+          }
+        }
       }
     }
 
@@ -1462,28 +1458,113 @@
       showToast('Booking deleted', '🗑️');
     }
 
-    function renderAdminPackagesList() {
-      const container = document.getElementById('admin-packages-list');
+    // -----------------------------------------------------------
+    // ADMIN SUB-TAB B: PACKAGES & PRICES EDITOR (NEW)
+    // -----------------------------------------------------------
+    function renderAdminPackagesEditor() {
+      const container = document.getElementById('admin-packages-editor-list');
       container.innerHTML = state.packages
         .map(
           (pkg) => `
-        <div class="bg-card border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2">
-          <div>
-            <p class="text-xs font-bold text-white">${pkg.title}</p>
-            <p class="text-[11px] text-gold-400">₹${Number(pkg.price).toLocaleString('en-IN')} (Adv: ₹${Number(pkg.advance).toLocaleString('en-IN')})</p>
+        <div class="bg-card border border-white/10 rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-gold-400 font-bold">${pkg.category || 'Outdoor'} • ${pkg.duration || 'Half Day'}</span>
+              <h4 class="text-sm font-bold text-white mt-0.5">${pkg.title}</h4>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openEditPackageModal('${pkg.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-gold-400 text-xs font-bold">
+                Edit Price
+              </button>
+              <button type="button" onclick="adminDeletePackage('${pkg.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-xs font-semibold">
+                Delete
+              </button>
+            </div>
           </div>
-          <button onclick="adminDeletePackage('${pkg.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-xs font-semibold">Remove</button>
+
+          <!-- Quick Inline Price & Advance Inputs -->
+          <div class="grid grid-cols-2 gap-2.5 bg-obsidian p-2.5 rounded-xl border border-white/5">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Total Price (₹)</label>
+              <input type="number" min="0" value="${pkg.price}" onchange="quickUpdatePackageField('${pkg.id}', 'price', this.value)" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:border-gold-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Advance Token (₹)</label>
+              <input type="number" min="0" value="${pkg.advance}" onchange="quickUpdatePackageField('${pkg.id}', 'advance', this.value)" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs font-bold text-gold-400 focus:border-gold-400 focus:outline-none" />
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400 line-clamp-1">
+            ✓ ${(pkg.deliverables || []).join(' • ')}
+          </p>
         </div>
       `
         )
         .join('');
     }
 
+    function quickUpdatePackageField(pkgId, field, rawVal) {
+      const pkg = state.packages.find((p) => p.id === pkgId);
+      if (!pkg) return;
+      pkg[field] = Math.max(0, Number(rawVal) || 0);
+      persistAll();
+      renderPackages();
+    }
+
+    function openEditPackageModal(pkgId) {
+      const pkg = state.packages.find((p) => p.id === pkgId);
+      if (!pkg) return;
+
+      document.getElementById('edit-pkg-id').value = pkg.id;
+      document.getElementById('edit-pkg-title').value = pkg.title;
+      document.getElementById('edit-pkg-category').value = pkg.category || 'Pre-Wedding';
+      document.getElementById('edit-pkg-duration').value = pkg.duration || 'Half Day';
+      document.getElementById('edit-pkg-price').value = pkg.price;
+      document.getElementById('edit-pkg-advance').value = pkg.advance;
+      document.getElementById('edit-pkg-deliverables').value = (pkg.deliverables || []).join(', ');
+
+      const modal = document.getElementById('edit-package-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditPackageModal() {
+      const modal = document.getElementById('edit-package-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveEditedPackageModal(e) {
+      e.preventDefault();
+      const pkgId = document.getElementById('edit-pkg-id').value;
+      const pkg = state.packages.find((p) => p.id === pkgId);
+      if (!pkg) return;
+
+      pkg.title = document.getElementById('edit-pkg-title').value.trim();
+      pkg.category = document.getElementById('edit-pkg-category').value;
+      pkg.duration = document.getElementById('edit-pkg-duration').value.trim();
+      pkg.price = Math.max(0, Number(document.getElementById('edit-pkg-price').value) || 0);
+      pkg.advance = Math.max(0, Number(document.getElementById('edit-pkg-advance').value) || 0);
+      pkg.deliverables = document
+        .getElementById('edit-pkg-deliverables')
+        .value.split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      persistAll();
+      renderPackages();
+      renderAdminPackagesEditor();
+      closeEditPackageModal();
+      showToast('Package updated! Tap "Save & Sync Prices" to push to cloud.', '✓');
+    }
+
     function adminAddPackage(e) {
       e.preventDefault();
       const title = document.getElementById('new-pkg-title').value.trim();
-      const price = Number(document.getElementById('new-pkg-price').value);
-      const advance = Number(document.getElementById('new-pkg-advance').value);
+      const category = document.getElementById('new-pkg-category').value;
+      const duration = document.getElementById('new-pkg-duration').value.trim();
+      const price = Math.max(0, Number(document.getElementById('new-pkg-price').value) || 0);
+      const advance = Math.max(0, Number(document.getElementById('new-pkg-advance').value) || 0);
       const deliverables = document
         .getElementById('new-pkg-deliverables')
         .value.split(',')
@@ -1493,54 +1574,94 @@
       state.packages.push({
         id: 'pkg-' + Date.now(),
         title,
+        category,
+        duration,
         price,
         advance,
-        badge: 'New',
         deliverables,
       });
+
       persistAll();
       e.target.reset();
       renderPackages();
-      renderAdminPackagesList();
+      renderAdminPackagesEditor();
       showToast('New package added!', '✨');
     }
 
-    function adminDeletePackage(id) {
+    function adminDeletePackage(pkgId) {
       if (state.packages.length <= 1) {
         showToast('At least 1 package must remain active', '⚠️');
         return;
       }
-      state.packages = state.packages.filter((p) => p.id !== id);
+      state.packages = state.packages.filter((p) => p.id !== pkgId);
       persistAll();
       renderPackages();
-      renderAdminPackagesList();
+      renderAdminPackagesEditor();
       showToast('Package removed', '🗑️');
     }
 
-    function adminAddPortfolio(e) {
-      e.preventDefault();
-      state.portfolio.unshift({
-        id: 'pf-' + Date.now(),
-        title: document.getElementById('new-photo-title').value.trim(),
-        category: document.getElementById('new-photo-category').value,
-        url: document.getElementById('new-photo-url').value.trim(),
-      });
+    function resetPackagesToDefault() {
+      state.packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES));
       persistAll();
-      e.target.reset();
-      renderPortfolio();
-      showToast('Photo added to portfolio!', '📸');
+      renderPackages();
+      renderAdminPackagesEditor();
+      showToast('Packages reset to defaults', '↺');
     }
 
+    async function saveAndSyncPackages() {
+      persistAll();
+      renderPackages();
+
+      if (!state.settings.webhookUrl) {
+        showToast('Prices saved locally! Add a Google Apps Script URL in Studio & Sync to update all client phones.', '✓');
+        return;
+      }
+
+      showToast('Syncing updated prices to Google Sheets...', '☁️');
+      try {
+        await fetch(state.settings.webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'syncPackages',
+            packages: state.packages,
+          }),
+        });
+        showToast('Prices saved & synced to Google Sheets!', '✅');
+      } catch (err) {
+        showToast('Saved locally, but cloud sync failed. Check Script URL.', '⚠️');
+      }
+    }
+
+    // -----------------------------------------------------------
+    // STUDIO SETTINGS & TWO-WAY GOOGLE SHEETS CLOUD SYNC
+    // -----------------------------------------------------------
     function saveStudioSettings(e) {
       e.preventDefault();
       state.settings.studioName = document.getElementById('set-studio-name').value.trim();
-      state.settings.studioPhone = document.getElementById('set-studio-phone').value.trim();
       state.settings.upiId = document.getElementById('set-studio-upi').value.trim();
+      state.settings.studioPhone = document.getElementById('set-studio-phone').value.trim();
       state.settings.adminPin = document.getElementById('set-admin-pin').value.trim();
       state.settings.webhookUrl = document.getElementById('set-webhook-url').value.trim();
+
       persistAll();
       applyBranding();
-      showToast('Studio settings updated!', '✓');
+      updateBookingSummary();
+      updateCloudSyncUI();
+      showToast('Studio & Sync settings saved!', '✓');
+
+      if (state.settings.webhookUrl) {
+        syncFromCloud(false);
+      }
+    }
+
+    function toggleAppsScriptBox() {
+      const drawer = document.getElementById('apps-script-drawer');
+      const chevron = document.getElementById('script-toggle-chevron');
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      chevron.textContent = isHidden ? '▲' : '▼';
     }
 
     function copyAppsScript() {
@@ -1551,7 +1672,37 @@
       temp.select();
       document.execCommand('copy');
       document.body.removeChild(temp);
-      showToast('Google Apps Script copied!', '📋');
+      showToast('Google Apps Script copied to clipboard!', '📋');
+    }
+
+    function updateCloudSyncUI() {
+      const hasUrl = Boolean(state.settings.webhookUrl);
+      document.getElementById('cloud-sync-badge').classList.toggle('hidden', !hasUrl);
+      document.getElementById('refresh-prices-btn').classList.toggle('hidden', !hasUrl);
+    }
+
+    async function syncFromCloud(showFeedback = false) {
+      if (!state.settings.webhookUrl) return;
+      try {
+        if (showFeedback) showToast('Fetching latest prices & bookings...', '☁️');
+        const res = await fetch(state.settings.webhookUrl);
+        if (!res.ok) throw new Error('Network response was not ok');
+        const data = await res.json();
+
+        if (Array.isArray(data.packages) && data.packages.length > 0) {
+          state.packages = data.packages;
+        }
+        if (Array.isArray(data.bookings) && data.bookings.length > 0) {
+          state.bookings = data.bookings;
+        }
+
+        persistAll();
+        renderPackages();
+        if (state.adminUnlocked) renderAdminDashboard();
+        if (showFeedback) showToast('Synced with Google Sheets!', '✅');
+      } catch (err) {
+        if (showFeedback) showToast('Could not reach Google Sheet. Using saved data.', '⚠️');
+      }
     }
 
     function applyBranding() {
@@ -1560,7 +1711,7 @@
     }
 
     // -----------------------------------------------------------
-    // 9. BOOTSTRAP APP ON LOAD
+    // BOOTSTRAP APPLICATION
     // -----------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       applyBranding();
@@ -1568,7 +1719,10 @@
       renderPackages();
       initDateConstraints();
       checkDateAvailability();
-      renderClientBookings();
+      updateCloudSyncUI();
+      if (state.settings.webhookUrl) {
+        syncFromCloud(false);
+      }
     });
   </script>
 </body>
